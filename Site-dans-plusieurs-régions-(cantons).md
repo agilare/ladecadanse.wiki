@@ -1,0 +1,1 @@
+Après Genève, création d'une instance de La décadanse dans d'autres cantons de Suisse Romande; premier visé : Vaud, en particulier la région lausannoise.
