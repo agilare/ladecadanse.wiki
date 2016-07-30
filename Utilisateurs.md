@@ -2,6 +2,7 @@
 Les visiteurs.
 ## Enregistrés
 Il y a 4 niveaux :
+
 ### Membre (groupe 10)
 Peut :
 * écrire des commentaires (sur un événement, un lieu)
@@ -9,16 +10,19 @@ Peut :
 * envoyer un événement à un ami
 * signaler une erreur sur un événement au webmaster
 * accéder à son espace perso 
+
 ### Organisateur (groupe 8)
 Idem que le Membre mais peut en plus : 
 * ajouter des événements et modifier les siens
 * modifier ceux qui sont aussi dans son organisation ou lieu
 * écrire une présentation d'un lieu
 * modifier les données de son organisation
+
 ### Rédacteur
 Idem que l'Organisateur mais peut en plus :
 * modifier n'importe quel événement
 * écrire des textes de description pour des lieux
+
 ### Admin
 peut tout faire et accède à la page d'administration
 
