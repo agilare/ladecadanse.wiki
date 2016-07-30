@@ -1,6 +1,6 @@
 Ils sont affichés dans l'agenda, sous la fiche de lieux et sous la fiche d'organisateurs.
 
-## Catégories 
+## Catégorie 
 * Fêtes : soirées, concerts, 
 * Ciné : tout type de projection
 * Expos : événements artistiques
@@ -9,7 +9,7 @@ Ils sont affichés dans l'agenda, sous la fiche de lieux et sous la fiche d'orga
 ## Lieu
 Le lieu d'un événement est soit choisi dans ceux enregistrés sur le site (choisi dans la liste déroulante) soit entré manuellement (nom, adresse, etc.)
 
-### Statuts
+## Statut
 Un événement peut être :
 * publié
 * complet
