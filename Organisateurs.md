@@ -1,0 +1,2 @@
+Représente les créateurs d'événements : associations, agences, institutions, collectifs, etc. Ils sont listés dans la [page idoine](http://www.darksite.ch/ladecadanse/organisateurs.php ).
+Un événement peut être lié à un ou plusieurs Organisateurs.
