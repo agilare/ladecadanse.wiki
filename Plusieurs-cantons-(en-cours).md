@@ -1,5 +1,6 @@
 Après Genève, création d'une rubrique de La décadanse dans d'autres cantons de Suisse Romande; premier visé : Vaud, en particulier la région lausannoise.
 
+
 ## rôles à modifier
 
 ### Superadmin (groupe 1)
