@@ -1,4 +1,6 @@
-# Fonctionnement (en partie obsolète)
+# Fonctionnement
+
+Rédigé en 2016, nécessite une mise à jour
 
 * [événements](https://github.com/agilare/ladecadanse/wiki/%C3%89v%C3%A9nements)
 * [lieux](https://github.com/agilare/ladecadanse/wiki/Lieux) et [organisateurs](https://github.com/agilare/ladecadanse/wiki/Organisateurs)
@@ -22,9 +24,113 @@ PHP
 - compatibilité avec nouvelles versions de PHP : PHPCompatibility, Rector, manuelle
 - analyse (erreurs, qualité) : PHPCS, PHPStan
 
-## JS
+JS
 - dépendances : manuelle
 - analyse (erreurs, qualité) : ESLint (en cours)
 
-## Legacy & modernisation
+# Architecture
+
+## Résumé conceptuel
+
+La décadanse est une application au format assez classique d'une base de données d'éléments de la vie culturelle d'une région, présentés avec une navigation et des outils d'administration de base
+
+### Listes d'items (une principale et/ou avec des annexes)
+- types : filtre prédéfini & tri avec ou sans navigation comme pages home, agenda, lieux, organisateurs; API, RSS; menus lieux & organisateurs
+- items : events, lieux, organisateurs, users
+- navigation
+	filtres : selon le temps (events), mots-clés (recherche), région, categorie, offset (pagination)
+	tri : derniers, heure
+- actions : dans l'admin, remplacer plusieurs events
+
+### Items (events, etc.)
+- types : page d'item ou au sein de listes
+- navigation : préc/suiv
+- sous-items : salle, description, fichier (flyers, etc.)
+- actions :
+	- delete
+	- forms
+		- add (nouvel event, lieu, etc., register user)
+		- edit
+		- copy (event)
+	- meta-actions (event : send, report etc.)
+
+### 2 modes utilisateurs avec des niveaux de droits
+- publique or 
+- connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel)
+
+## Plan de l'application legacy & pistes de modernisation
+
+Estimation de la qualité du code : 
+- a : potable
+- b : médiocre
+- c : mauvaise
+
+### Pages & actions
+
+#### Modules
+- events 
+	- agenda c
+	- search c
+	- event b
+		- actions b
+		- copy c
+		- edit c 
+		- email b
+		- report c
+		- ics b -> librairie
+- lieux b
+	- lieu c
+		- edit c
+		- salle-edit c
+		- text-edit c
+- orgas b
+	- orga c
+		- edit c
+- users
+	- user c
+		- edit c
+	- login b
+	- register b
+	- reset c
+
+#### Inter-modules
+
+- home b
+- api b -> API platform ?
+- rss b
+- multi-suppr c
+- admin c -> librairie "admin panel" 
+
+### Components
+
+#### Core
+- security (authentification, authorizations) b -> Symfony Security ou autre
+- "models" c
+- "DTOs" c
+- logging b -> Monolog
+- configurations a -> a config lib
+
+#### Gateway
+- "routing" c -> Slim, etc.
+- forms c -> Symfony forms, etc
+- validation (query params, forms...) c -> Symfony validation, etc.
+- navigation (menus, calendar, regions, tri, pagination) c -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
+- "template system" : inclusions, pages meta, styles c -> Twig ou Blade
+- "i18n" c -> Symfony Translation
+- articles c -> a micro CMS
+- dev (whoops) b
+
+#### Infra
+- mailing b
+- dbconnector et repositories -> DBAL, etc.
+- uploads process storage c -> recycle code from ladecadanse4, look for libraries
+- dates -> php, calendar lib...
+- session -> Symfony, etc.
+- external : maps, analytics, tinymce... -> Openstretmap, Matomo, markdown editor...
+
+#### View
+ - structure (html, json...) b
+ - accessibility c
+ - scripts b
+ - styles (css & icons) c -> UIKit, etc.
 
