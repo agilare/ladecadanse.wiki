@@ -9,15 +9,24 @@ Rédigé en 2016, nécessite une mise à jour
 
 # Développement
 
-## Branches workflow
+## Organisation
+
+Jusqu'à aujourd'hui les fonctionnalités et la maintenance ont été principalement réalisées le créateur de l'application, avec l'aide ponctuelle (et louable) de tiers.
+
+Ce travail est fait de manière épisodique, principalement selon la disponibilité (et la motivation) de son principal contributeur. En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base nécessaire; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
+
+Quand une nouvelle version se profile, les tests manuels et automatiques usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
+Après un certain délai, qui peu durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active (ladecadanse.ch), à l'aide de Git-ftp. D'éventuels hotfix peuvent sûr suivre peu après.
+
+### Branches workflow
 - master : est passé en prod une fois vérifié et testé
 - develop (bientôt) : branche de travail, mergée dans master quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
 
-## Versioning 
+### Versioning 
 - x.x.1 : fixes, small improvements, updates…
 - x.1 : idem x.x.1 + features
 
-## Gestion du code
+### Gestion du code
 
 PHP
 - dépendances : avec Composer
