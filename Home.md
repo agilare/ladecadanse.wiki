@@ -39,6 +39,29 @@ JS
 
 # Architecture
 
+## Répartition et utilisation des fichiers
+
+### Répartition : répertoires
+- `app/` : configuration et amorçage de l'appli
+- `librairies/` : moteur du site, classes utilitaires et métier (sécurité, formulaires, base de données, dates, texte...)
+- `var/`, `docker/`, `resources/`, `tests/` : fichiers de "travail" (exploitation et développement)
+- `web/` : annexes de l'interface (`scripts/`, `styles/`, `images/`) et contenu (`uploads/`)
+- les pages du site sont directement à la racine, sauf le back-office (`admin/`, accès réservé) et quelques pages (`articles/`) avec peu de code, qui devraient être remplacées par un système de type CMS 
+  - Les "modules" sont regroupés avec un début de nom commun `evenement-` (agenda), `user-` (autentification, comptes), etc. avec en général quelques pages de consultation (publiques) et d'autres d'édition (front-office). Quelques fichiers, débutant avec `_` sont des morceaux de page, réutilisées dans plusieures pages	
+
+### Utilisation : construction d'une page
+Une page standard débute avec `bootstrap.php` qui inclus : 
+- l'environnement `app/.env` : statut de l'app, clés d'accès aux services
+- l'autoload
+- la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, pagination) et paramètres de l'infra (dates, stockage fichiers)
+- crée les objets services communs (session, logger, connexion DB, validateur...) qui sont très utilisés.
+	
+La plupart des pages, en HTML, inclueront en plus ces morceaux de page :
+- l'en-tête : css, etc. Peut-être personnalisé pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
+- le pied de page :  charge et setup des services JS internes et externes
+
+Les classes de `librairies/` seront chargées et instanciées selon le type de page affichée (navigation, formulaire...) et le métier (événements, lieux, utilisateurs...
+
 ## Résumé conceptuel
 
 La décadanse est une application au format assez classique d'une base de données d'éléments de la vie culturelle d'une région, présentés avec une navigation et des outils d'administration de base
@@ -66,6 +89,8 @@ La décadanse est une application au format assez classique d'une base de donné
 ### 2 modes utilisateurs avec des niveaux de droits
 - publique or 
 - connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel)
+
+
 
 ## Plan de l'application legacy & pistes de modernisation
 
