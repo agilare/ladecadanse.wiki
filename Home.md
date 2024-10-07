@@ -16,15 +16,15 @@ Jusqu'à aujourd'hui les fonctionnalités et la maintenance ont été principale
 Ce travail est fait de manière épisodique, principalement selon la disponibilité (et la motivation) de son principal contributeur. En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base nécessaire; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
 
 Quand une nouvelle version se profile, les tests manuels et automatiques usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
-Après un certain délai, qui peu durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active (ladecadanse.ch), à l'aide de Git-ftp. D'éventuels hotfix peuvent sûr suivre peu après.
+Après un certain délai, qui peut durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active (ladecadanse.ch), à l'aide de Git-ftp. D'éventuels hotfix peuvent suivre peu après.
 
 ### Branches workflow
-- master : est passé en prod une fois vérifié et testé
-- develop (bientôt) : branche de travail, mergée dans master quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
+- `master` : est passé en prod une fois vérifié et testé
+- (bientôt) `develop` : branche de travail, mergée dans master quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
 
 ### Versioning 
-- x.x.1 : fixes, small improvements, updates…
-- x.1 : idem x.x.1 + features
+- x.x.1 : fixes, clean up, small improvements, updates…
+- x.1 : idem x.x.1 + larger refactorings & features
 
 ### Gestion du code
 
@@ -35,62 +35,66 @@ PHP
 
 JS
 - dépendances : manuelle
-- analyse (erreurs, qualité) : ESLint (en cours)
+- (bientôt) analyse (erreurs, qualité) : ESLint
 
 # Architecture
 
 ## Répartition et utilisation des fichiers
 
 ### Répartition : répertoires
+
 - `app/` : configuration et amorçage de l'appli
-- `librairies/` : moteur du site, classes utilitaires et métier (sécurité, formulaires, base de données, dates, texte...)
+- `librairies/` : moteur du site, classes utilitaires et un peu de métier (sécurité, formulaires, base de données, dates, texte...)
 - `var/`, `docker/`, `resources/`, `tests/` : fichiers de "travail" (exploitation et développement)
-- `web/` : annexes de l'interface (`scripts/`, `styles/`, `images/`) et contenu (`uploads/`)
-- les pages du site sont directement à la racine, sauf le back-office (`admin/`, accès réservé) et quelques pages (`articles/`) avec peu de code, qui devraient être remplacées par un système de type CMS 
-  - Les "modules" sont regroupés avec un début de nom commun `evenement-` (agenda), `user-` (autentification, comptes), etc. avec en général quelques pages de consultation (publiques) et d'autres d'édition (front-office). Quelques fichiers, débutant avec `_` sont des morceaux de page, réutilisées dans plusieures pages	
+- `web/` : annexe de présentation des pages (`scripts/`, `styles/`, `images/`) et contenu (`uploads/`)
+
+Les pages du site sont directement à la racine (avec une page = un script php) sauf
+  - le back-office (`admin/`, accès réservé)
+  - quelques pages (`articles/`) avec peu de code, qui devraient être remplacées par un système de type CMS 
+Ces pages sont regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page, réutilisées dans plusieures pages (`_header.inc.php`, etc)
 
 ### Utilisation : construction d'une page
-Une page standard débute avec `bootstrap.php` qui inclus : 
-- l'environnement `app/.env` : statut de l'app, clés d'accès aux services
-- l'autoload
-- la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, pagination) et paramètres de l'infra (dates, stockage fichiers)
-- crée les objets services communs (session, logger, connexion DB, validateur...) qui sont très utilisés.
+Une page standard débute avec `bootstrap.php` qui : 
+- inclus les valeurs d'environnement `app/.env` : statut de l'app, clés d'accès aux services
+- appelle l'autoload
+- définit la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, pagination) et paramètres de l'infra (dates, stockage fichiers)
+- crée les objets services communs (session, logger, connexion DB, validateur...) qui sont largement utilisés.
 	
 La plupart des pages, en HTML, inclueront en plus ces morceaux de page :
-- l'en-tête : css, etc. Peut-être personnalisé pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
-- le pied de page :  charge et setup des services JS internes et externes
+- `_header.inc.php` : css, etc. Des balises du `<head>` peuvent être personnalisées pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
+- `_footer.inc.php` : charge et setup des services JS internes et externes
 
-Les classes de `librairies/` seront chargées et instanciées selon le type de page affichée (navigation, formulaire...) et le métier (événements, lieux, utilisateurs...
+Les classes de `librairies/` seront chargées et instanciées selon le type de page affichée (navigation, formulaire...) et le métier (événements, lieux, utilisateurs...).
 
 ## Résumé conceptuel
 
-La décadanse est une application au format assez classique d'une base de données d'éléments de la vie culturelle d'une région, présentés avec une navigation et des outils d'administration de base
+La décadanse est une application de forme assez classique, consistant en une base de données d'éléments de la vie culturelle d'une région, présentés avec une navigation et des outils d'administration de base
 
-### Listes d'items (une principale et/ou avec des annexes)
-- types : filtre prédéfini & tri avec ou sans navigation comme pages home, agenda, lieux, organisateurs; API, RSS; menus lieux & organisateurs
+### Listes d'items 
+Liste avec filtre et tri prédéfini, avec ou sans navigation comme les pages home, agenda, lieux, organisateurs; API, RSS; menus lieux & organisateurs
+En tant que contenu principal de la page ou secondaire
+
 - items : events, lieux, organisateurs, users
 - navigation
-	filtres : selon le temps (events), mots-clés (recherche), région, categorie, offset (pagination)
-	tri : derniers, heure
-- actions : dans l'admin, remplacer plusieurs events
+  - filtres : selon le temps (events), mots-clés (recherche), région, categorie, offset (pagination)
+  - tri : derniers, heure
+- actions : dans l'admin, outil pour remplacer plusieurs events
 
 ### Items (events, etc.)
-- types : page d'item ou au sein de listes
+Item dans une page dédiée ou au sein d'une liste
 - navigation : préc/suiv
 - sous-items : salle, description, fichier (flyers, etc.)
 - actions :
-	- delete
-	- forms
-		- add (nouvel event, lieu, etc., register user)
-		- edit
-		- copy (event)
-	- meta-actions (event : send, report etc.)
+  - delete
+  - forms
+    - add (nouvel event, lieu, etc., register user)
+    - edit
+    - copy (event)
+    - meta-actions (event : send, report etc.)
 
 ### 2 modes utilisateurs avec des niveaux de droits
-- publique or 
+- public
 - connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel)
-
-
 
 ## Plan de l'application legacy & pistes de modernisation
 
@@ -142,7 +146,7 @@ Estimation de la qualité du code :
 - "models" c
 - "DTOs" c
 - logging b -> Monolog
-- configurations a -> a config lib
+- configurations a -> a config library
 
 #### Gateway
 - "routing" c -> Slim, etc.
@@ -167,4 +171,3 @@ Estimation de la qualité du code :
  - accessibility c
  - scripts b
  - styles (css & icons) c -> UIKit, etc.
-
