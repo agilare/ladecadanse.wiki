@@ -15,6 +15,8 @@ En général j'essaie de maintenir le code à jour selon les évolutions de ses 
 Quand une nouvelle version se profile, les tests manuels et automatiques usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
 Après un certain délai, qui peut durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active (ladecadanse.ch), à l'aide de Git-ftp. D'éventuels hotfix peuvent suivre peu après.
 
+Ce travail étant actuellement accompli par une seule personne, de l'aide est bienvenue. Le fichier [CONTRIBUTING](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md) décrit plus précisément comment faire.
+
 ### Branches workflow
 - `master` : est passé en prod une fois vérifié et testé
 - (bientôt) `develop` : branche de travail, mergée dans master quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
