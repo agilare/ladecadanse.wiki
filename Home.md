@@ -19,7 +19,25 @@ Ce travail étant actuellement accompli par une seule personne, de l'aide est bi
 
 ### Branches workflow
 - `master` : est passé en prod une fois vérifié et testé
-- (bientôt) `develop` : branche de travail, mergée dans master quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
+- (bientôt) `develop` : branche de travail, mergée dans `master` quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+
+gitGraph
+       commit
+       commit
+       branch develop
+       commit
+       commit
+       commit
+       checkout master
+       commit
+       commit
+       merge develop
+       commit
+       commit id: "Normal" tag: "v3.5.6"
+```
 
 ### Versioning 
 - x.x.1 : fixes, clean up, small improvements, updates…
@@ -98,9 +116,9 @@ Item dans une page dédiée ou au sein d'une liste
 ## Plan de l'application legacy & pistes de modernisation
 
 Estimation de la qualité du code : 
-- a : potable
-- b : médiocre
-- c : mauvaise
+- 🔵 a : potable
+- 🟡 b : médiocre
+- 🔴 c : mauvaise
 
 ### Pages & actions
 
