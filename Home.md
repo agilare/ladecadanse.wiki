@@ -100,104 +100,110 @@ Les classes de `librairies/` seront chargées et instanciées selon le type de p
 
 La décadanse est une application de forme assez classique, consistant en une base de données d'éléments de la vie culturelle d'une région, présentés avec une navigation et des outils d'administration de base
 
-### Listes d'items 
-Liste avec filtre et tri prédéfini, avec ou sans navigation comme les pages home, agenda, lieux, organisateurs; API, RSS; menus lieux & organisateurs
-En tant que contenu principal de la page ou secondaire
+### Liste d'items 
+Liste avec filtre et tri prédéfini, avec ou sans navigation, comme dans : 
+- les pages home, agenda, lieux, organisateurs
+- l'API, les RSS
+- les menus lieux & organisateurs
 
-- items : events, lieux, organisateurs, users
-- navigation
-  - filtres : selon le temps (events), mots-clés (recherche), région, categorie, offset (pagination)
-  - tri : derniers, heure
-- actions : dans l'admin, outil pour remplacer plusieurs events
+en tant que contenu principal de la page ou secondaire
 
-### Items (events, etc.)
-Item dans une page dédiée ou au sein d'une liste
-- navigation : préc/suiv
-- sous-items : salle, description, fichier (flyers, etc.)
-- actions :
-  - delete
-  - forms
-    - add (nouvel event, lieu, etc., register user)
-    - edit
-    - copy (event)
-    - meta-actions (event : send, report etc.)
+L'utilisateur consulte des **items** : events, lieux, organisateurs, users; avec lesquelles il **navigue** en
+  - filtrant : selon le jour/la semaine (events), des mots-clés (recherche), une région, une categorie, un offset (pagination)
+  - triant : les derniers, par heure
+- et peut effecuter des **actions** sur celles-ci (dans l'admin, outil pour remplacer plusieurs events)
+
+### Item (event, etc.)
+L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) dans laquelle il peut naviguer (préc/suiv. dans Événement), voir des sous items : salle, description, fichier (flyers, etc.) et éventuellement faire des actions sur cet item : 
+- supprimer
+- formulaire
+    - ajouter (nouvel event, lieu, etc., création compte)
+    - modifier
+    - copier (event)
+    - meta-actions (event : envoyer, signaler erreur, etc.)
 
 ### 2 modes utilisateurs avec des niveaux de droits
-- public
-- connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel)
+- public : consultation
+- connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel) : édition
 
-## Plan de l'application legacy & pistes de modernisation
+
+
+## Plan de l'application avec évaluation du legacy & pistes de modernisation
 
 Estimation de la qualité du code : 
-- 🔵 a : potable
-- 🟡 b : médiocre
-- 🔴 c : mauvaise
+- 🔵 : potable
+- 🟡 : médiocre
+- 🔴 : mauvaise
 
 ### Pages & actions
 
 #### Modules
 - events 
-	- agenda c
-	- search c
-	- event b
-		- actions b
-		- copy c
-		- edit c 
-		- email b
-		- report c
-		- ics b -> librairie
-- lieux b
-	- lieu c
-		- edit c
-		- salle-edit c
-		- text-edit c
+	- liste (agenda) 🔴
+	- search 🔴
+	- event 🟡
+		- actions 🟡
+		- copy 🔴
+		- edit 🔴 
+		- email 🟡
+		- report 🔴
+		- ics 🟡 -> librairie
+- lieux
+	- liste 🟡
+	- lieu 🔴
+		- edit 🔴
+		- salle-edit 🔴
+		- text-edit 🔴
 - orgas b
-	- orga c
-		- edit c
+	- liste 🟡
+	- orga 🔴
+		- edit 🔴
 - users
-	- user c
-		- edit c
-	- login b
-	- register b
-	- reset c
+	- user 🔴
+		- edit 🔴
+		- login 🟡
+		- register 🟡
+		- reset-pwd 🔴
 
 #### Inter-modules
 
-- home b
-- api b -> API platform ?
-- rss b
-- multi-suppr c
-- admin c -> librairie "admin panel" 
+- home 🟡
+- api 🟡 -> API platform ?
+- rss 🟡
+- multi-suppr 🔴
+- admin 🔴 -> librairie "admin panel" 
 
-### Components
+### Composants
 
-#### Core
-- security (authentification, authorizations) b -> Symfony Security ou autre
-- "models" c
-- "DTOs" c
-- logging b -> Monolog
-- configurations a -> a config library
+"" = pas implémenté en tant que tel, concept à implanter
+
+#### Core 
+- security (authentification, authorizations) 🟡 -> Symfony Security ou autre
+- "models" 🔴
+- "DTOs" 🔴
+- configurations 🔵 -> a config library
 
 #### Gateway
-- "routing" c -> Slim, etc.
-- forms c -> Symfony forms, etc
-- validation (query params, forms...) c -> Symfony validation, etc.
-- navigation (menus, calendar, regions, tri, pagination) c -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
-- "template system" : inclusions, pages meta, styles c -> Twig ou Blade
-- "i18n" c -> Symfony Translation
-- articles c -> a micro CMS
-- dev (whoops) b
+- "routing" 🔴 -> Slim, etc.
+- forms 🔴 -> Symfony forms, etc
+- validation (query params, forms...) 🟡 -> Symfony validation, etc.
+- navigation (menus, calendar, regions, tri, pagination) 🔴 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
+- "template system" : inclusions, pages meta, styles 🔴 -> Twig ou Blade
+- "i18n" 🔴 -> Symfony Translation
+- articles 🔴 -> a micro CMS
+- dev (whoops) 🟡
 
 #### Infra
-- mailing b
+- mailing 🟡
 - dbconnector et repositories -> DBAL, etc.
-- uploads process storage c -> recycle code from ladecadanse4, look for libraries
+- uploads process storage 🔴 -> recycle code from ladecadanse4, look for libraries
 - dates -> php, calendar lib...
 - session -> Symfony, etc.
-- external : maps, analytics, tinymce... -> Openstretmap, Matomo, markdown editor...
+- external : maps, analytics, tinymce... 🟡 -> Openstretmap, Matomo, markdown editor...
+- logging 🟡 -> Monolog
 
 #### View
- - structure (html, json...) b
- - accessibility c
- - scripts b
- - styles (css & icons) c -> UIKit, etc.
+ - document structure (html, json...) 🟡
+ - accessibility 🔴
+ - scripts 🟡
+ - styles (css & icons) 🔴 -> UIKit, etc.
