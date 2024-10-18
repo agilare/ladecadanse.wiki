@@ -1,6 +1,6 @@
 # Fonctionnement de l'application
 
-Se référer à la page [How it works](https://tools.ladecadanse.ch/doc/Administration/How_it_works.html) du guide administrateur (accès sur demande)
+Se référer à la page [How it works](https://tools.ladecadanse.ch/doc/Administration/How_it_works.html) du guide administrateur (accès privé, [demandez-moi](https://github.com/agilare/ladecadanse?tab=readme-ov-file#contact) l'accès)
 
 # Développement
 
@@ -10,16 +10,16 @@ Jusqu'à aujourd'hui les fonctionnalités et la maintenance ont été principale
 
 ![agilare's Commits](https://github.com/user-attachments/assets/398cccac-b52b-4252-82d5-2e1c9def876d)
 
-En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base nécessaire; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
+En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base requis; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
 
-Quand une nouvelle version se profile, les tests manuels et automatiques usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
-Après un certain délai, qui peut durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active (ladecadanse.ch), à l'aide de Git-ftp. D'éventuels hotfix peuvent suivre peu après.
+Quand une nouvelle version se profile, les tests manuels et [automatiques](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md#tests) usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
+Après un certain délai, qui peut durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active [darksite.ladecadanse.ch](https://ladecadanse.darksite.ch), à l'aide de [Git-ftp](https://github.com/agilare/ladecadanse/tree/master?tab=readme-ov-file#avec-git-ftp). D'éventuels hotfix peuvent suivre peu après.
 
-Ce travail étant actuellement accompli par une seule personne, de l'aide est bienvenue. Le fichier [CONTRIBUTING](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md) décrit plus précisément comment faire.
+Ce travail étant actuellement accompli par une seule personne, et de l'aide est bienvenue. Le fichier [CONTRIBUTING](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md) décrit plus précisément comment faire.
 
 ### Branches workflow
 - `master` : est passé en prod une fois vérifié et testé
-- (bientôt) `develop` : branche de travail, mergée dans `master` quand qualité suffisante - déploiement auto vers http://staging.ladecadanse.darksite.ch/
+- (bientôt) `develop` : branche de travail, mergée dans `master` quand sa qualité suffisante - déploiement auto. sur [staging](https://staging.ladecadanse.darksite.ch/)
 
 ```mermaid
 %%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
@@ -40,19 +40,20 @@ gitGraph
 ```
 
 ### Versioning 
-- x.x.1 : fixes, clean up, small improvements, updates…
-- x.1 : idem x.x.1 + larger refactorings & features
+- x.x.1 : fixes, nettoyage, petites améliorations, mises à jour...
+- x.1 : idem x.x.1 + refactorings & fonctionnalités
 
 ### Gestion du code
 
 PHP
-- dépendances : avec Composer
-- compatibilité avec nouvelles versions de PHP : PHPCompatibility, Rector, manuelle
-- analyse (erreurs, qualité) : PHPCS, PHPStan
+- dépendances : avec [Composer](https://getcomposer.org/)
+- compatibilité avec nouvelles versions de PHP : [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility), [Rector](https://getrector.com/), manuelle
+- analyse (erreurs, qualité) : [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer), [PHPStan](https://phpstan.org/)
+- tests : [Codeception](https://codeception.com/)
 
-JS
+JavaScript
 - dépendances : manuelle
-- (bientôt) analyse (erreurs, qualité) : ESLint
+- (bientôt) analyse (erreurs, qualité) : [ESLint](https://eslint.org/)
 
 # Architecture
 
@@ -60,15 +61,27 @@ JS
 
 ### Répartition : répertoires
 
-- `app/` : configuration et amorçage de l'appli
-- `librairies/` : moteur du site, classes utilitaires et un peu de métier (sécurité, formulaires, base de données, dates, texte...)
-- `var/`, `docker/`, `resources/`, `tests/` : fichiers de "travail" (exploitation et développement)
-- `web/` : annexe de présentation des pages (`scripts/`, `styles/`, `images/`) et contenu (`uploads/`)
+```
+.
+├── admin --------- pages du backoffice (accès privé)
+├── app  ---------- configuration et amorçage de l'application
+├── articles ------ pages simples
+├── docker
+├── librairies ---- moteur du site, classes utilitaires et un peu de métier (sécurité, formulaires, base de données, dates, texte...)
+├── resources 
+├── tests 
+├── var 
+└── web ----------- annexe des pages
+    ├── content --- contenu interne 
+    ├── css 
+    ├── interface - icônes
+    ├── js
+    └── uploads --- contenu externe
+```
 
-Les pages du site sont directement à la racine (avec une page = un script php) sauf
-  - le back-office (`admin/`, accès réservé)
-  - quelques pages (`articles/`) avec peu de code, qui devraient être remplacées par un système de type CMS 
-Ces pages sont regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page, réutilisées dans plusieures pages (`_header.inc.php`, etc)
+Les répertoires `var/`, `docker/`, `resources/`, `tests/` contiennent les fichiers de "travail" (exploitation et développement).
+
+Les pages du site sont directement à la racine (avec une page = un script php) et regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page réutilisés dans plusieures pages (`_header.inc.php`, etc)
 
 ### Utilisation : construction d'une page
 Une page standard débute avec `bootstrap.php` qui : 
