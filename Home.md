@@ -8,7 +8,7 @@ Se référer à la page [How it works](https://tools.ladecadanse.ch/doc/Administ
 
 Jusqu'à aujourd'hui les fonctionnalités et la maintenance ont été principalement réalisées le créateur de l'application, avec l'aide ponctuelle (et louable) de tiers. Ce travail est fait de manière épisodique, principalement selon la disponibilité (et la motivation) de son principal contributeur.
 
-![agilare's Commits](https://github.com/user-attachments/assets/398cccac-b52b-4252-82d5-2e1c9def876d)
+![agilare's Commits](https://github.com/user-attachments/assets/7ab79b22-e03f-4f97-bd2c-8187668e7c98)
 
 En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base requis; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
 
