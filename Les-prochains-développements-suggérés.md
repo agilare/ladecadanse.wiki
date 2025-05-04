@@ -23,12 +23,11 @@ Voici une sélection de développements les plus utiles, plus ou moins rendues f
 - [Replace removed ReCaptcha](https://github.com/agilare/ladecadanse/issues/91) - intéressant, utile  
 
 ## Maintenance diverse - confidentialité, cohérence  
-- [Replace Google Analytics by Matomo](https://github.com/agilare/ladecadanse/issues/92) - fastidieux, utile
+
 - [Replace Google Maps by Leaflet](https://github.com/agilare/ladecadanse/issues/95) - simple, éthique, intéressant  
 - purger vieux comptes users, données personnelles (en vue NLPD) - fastidieux, utile  
 
 ## Refactoring - modernisation, qualité logicielle, productivité et facilité du dév, sécurité, perf  
-- [Replace Chosen select box by a maintained alternative](https://github.com/agilare/ladecadanse/issues/17) - simple, intéressant  
 - [Replace Magnific Popup deprecated lightbox tool](https://github.com/agilare/ladecadanse/issues/96) - simple  
 
 Plus ambitieux, afin de quitter les années 2000 :  
