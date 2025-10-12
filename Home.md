@@ -186,16 +186,16 @@ Estimation de la qualité du code :
 - "routing" 🔴 -> Slim, etc.
 - forms 🔴 -> Symfony forms, etc
 - validation (query params, forms...) 🟠 -> Symfony validation, etc.
-- navigation (menus, calendar, regions, tri, pagination) 🔴 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
-- "template system" : inclusions, pages meta, styles 🔴 -> Twig ou Blade
-- "i18n" 🔴 -> Symfony Translation
+- navigation (menus, calendar, regions, tri, pagination) 🟠 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
+- "template system" : inclusions, pages meta, styles 🟠 -> Twig ou Blade
+- "i18n" 🟠 -> Symfony Translation
 - articles 🔴 -> a micro CMS
 - dev (whoops) 🟡
 
 #### Infra
 - mailing 🟡
 - dbconnector et repositories -> DBAL, etc.
-- uploads process storage 🔴 -> recycle code from ladecadanse4, look for libraries
+- uploads process storage 🟠 -> recycle code from ladecadanse4, look for libraries
 - dates -> php, calendar lib...
 - session -> Symfony, etc.
 - external : maps, analytics, tinymce... 🟠 -> Openstretmap, Matomo, markdown editor...
@@ -203,6 +203,6 @@ Estimation de la qualité du code :
 
 #### View
  - document structure (html, json...) 🟡
- - accessibility 🔴
+ - accessibility 🟠
  - scripts 🟡
- - styles (css & icons) 🔴 -> UIKit, etc.
+ - styles (css & icons) 🟠 -> UIKit, etc.
