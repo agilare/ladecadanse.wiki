@@ -81,7 +81,8 @@ JavaScript
 
 Les répertoires `var/`, `docker/`, `resources/`, `tests/` contiennent les fichiers de "travail" (exploitation et développement).
 
-Les pages du site sont directement à la racine (avec une page = un script php) et regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page réutilisés dans plusieures pages (`_header.inc.php`, etc)
+Les pages du site sont directement à la racine (avec une page = un script php) et regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Les modules sont en cours de migration vers un répertoire pour chacun, ainsi `event/`, `lieu`, etc.
+Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page réutilisés dans plusieures pages (`_header.inc.php`, etc)
 
 ### Utilisation : construction d'une page
 Une page standard débute avec `bootstrap.php` qui : 
@@ -126,51 +127,49 @@ L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) 
 - public : consultation
 - connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel) : édition
 
-
-
 ## Plan de l'application avec évaluation du legacy & pistes de modernisation
 
 Estimation de la qualité du code : 
-- 🔵 : potable
-- 🟡 : médiocre
+- 🟢 : bonne
+- 🔵 : assez bien
+- 🟡 : potable
+- 🟠 : médiocre
 - 🔴 : mauvaise
 
 ### Pages & actions
 
 #### Modules
 - events 
-	- liste (agenda) 🔴
-	- search 🔴
+	- search 🟡
 	- event 🟡
 		- actions 🟡
 		- copy 🔴
 		- edit 🔴 
 		- email 🟡
-		- report 🔴
+		- report 🟡
 		- ics 🟡 -> librairie
 - lieux
 	- liste 🟡
-	- lieu 🔴
+	- lieu 🟡
 		- edit 🔴
 		- salle-edit 🔴
 		- text-edit 🔴
-- orgas b
-	- liste 🟡
-	- orga 🔴
+- organisateurs b
+	- liste 🟠
+	- orga 🟡
 		- edit 🔴
 - users
 	- user 🔴
 		- edit 🔴
-		- login 🟡
-		- register 🟡
+		- login 🟠
+		- register 🟠
 		- reset-pwd 🔴
 
 #### Inter-modules
 
 - home 🟡
 - api 🟡 -> API platform ?
-- rss 🟡
-- multi-suppr 🔴
+- rss 🟠
 - admin 🔴 -> librairie "admin panel" 
 
 ### Composants
@@ -178,15 +177,15 @@ Estimation de la qualité du code :
 "" = pas implémenté en tant que tel, concept à implanter
 
 #### Core 
-- security (authentification, authorizations) 🟡 -> Symfony Security ou autre
+- security (authentification, authorizations) 🟠 -> Symfony Security ou autre
 - "models" 🔴
 - "DTOs" 🔴
-- configurations 🔵 -> a config library
+- configurations 🟠 -> a config library
 
 #### Gateway
 - "routing" 🔴 -> Slim, etc.
 - forms 🔴 -> Symfony forms, etc
-- validation (query params, forms...) 🟡 -> Symfony validation, etc.
+- validation (query params, forms...) 🟠 -> Symfony validation, etc.
 - navigation (menus, calendar, regions, tri, pagination) 🔴 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
 - "template system" : inclusions, pages meta, styles 🔴 -> Twig ou Blade
 - "i18n" 🔴 -> Symfony Translation
@@ -199,8 +198,8 @@ Estimation de la qualité du code :
 - uploads process storage 🔴 -> recycle code from ladecadanse4, look for libraries
 - dates -> php, calendar lib...
 - session -> Symfony, etc.
-- external : maps, analytics, tinymce... 🟡 -> Openstretmap, Matomo, markdown editor...
-- logging 🟡 -> Monolog
+- external : maps, analytics, tinymce... 🟠 -> Openstretmap, Matomo, markdown editor...
+- logging 🟠 -> Monolog
 
 #### View
  - document structure (html, json...) 🟡
