@@ -1,25 +1,31 @@
+- 1.1 : novembre 2025
+- 1.0 : avril 2025
+
 # Fonctionnement de l'application
 
-Se référer à la page [How it works](https://tools.ladecadanse.ch/doc/Administration/How_it_works.html) du guide administrateur (accès privé, [demandez-moi](https://github.com/agilare/ladecadanse?tab=readme-ov-file#contact) l'accès)
+Bientôt... en attendant je peux vous envoyer le guide administrateur, qui explique cela brièvement; [contactez-moi](https://www.ladecadanse.ch/misc/contacteznous.php)
 
 # Développement
 
 ## Organisation
 
-Jusqu'à aujourd'hui les fonctionnalités et la maintenance ont été principalement réalisées le créateur de l'application, avec l'aide ponctuelle (et louable) de tiers. Ce travail est fait de manière épisodique, principalement selon la disponibilité (et la motivation) de son principal contributeur.
+Depuis 2003 les fonctionnalités et la maintenance ont été principalement réalisées par le créateur de l'application, avec l'aide ponctuelle (et louable) de tiers. Ce travail est fait de manière épisodique, selon la disponibilité (et la motivation) de son principal contributeur.
 
 ![agilare's Commits](https://github.com/user-attachments/assets/7ab79b22-e03f-4f97-bd2c-8187668e7c98)
 
-En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base requis; ça se concrétise avec 2-3 versions par an. Il arrive que certaines périodes me permettent de faire des mises à jour plus fréquentes et/ou des développements plus importants.
+En général j'essaie de maintenir le code à jour selon les évolutions de ses dépendances et l'entretien de base requis; ça se concrétise avec 2-3 versions par an, bien qu'il arrive que certaines périodes me permettent de faire plus de mises à jour et/ou des développements plus importants.
 
-Quand une nouvelle version se profile, les tests manuels et [automatiques](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md#tests) usuels sont effectués et les changements qui ont une qualité satisfaisante sont envoyé sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour.
-Après un certain délai, qui peut durer plusieurs semaines, un moment opportun est trouvé pour déployer ce code sur l'instance actuellement active [darksite.ladecadanse.ch](https://ladecadanse.darksite.ch), à l'aide de [Git-ftp](https://github.com/agilare/ladecadanse/tree/master?tab=readme-ov-file#avec-git-ftp). D'éventuels hotfix peuvent suivre peu après.
+Quand une nouvelle release se profile :
+1. je fais les tests manuels et [automatiques](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md#tests) usuels 
+2. si les changements qui ont une qualité satisfaisante ils sont envoyés sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour
+3. après un certain délai, un moment opportun est trouvé pour déployer ce code sur l'instance actuelle [www.ladecadanse.ch](https://www.ladecadanse.ch), à l'aide de [Git-ftp](https://github.com/agilare/ladecadanse/tree/master?tab=readme-ov-file#avec-git-ftp)
+4. des hotfixes peuvent suivre peu après
 
-Ce travail étant actuellement accompli par une seule personne, et de l'aide est bienvenue. Le fichier [CONTRIBUTING](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md) décrit plus précisément comment faire.
+Ce travail étant actuellement accompli par pratiquement une seule personne, de l'[aide est bienvenue](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md)
 
-### Branches workflow
-- `master` : est passé en prod une fois vérifié et testé
-- (bientôt) `develop` : branche de travail, mergée dans `master` quand sa qualité suffisante - déploiement auto. sur [staging](https://staging.ladecadanse.darksite.ch/)
+### Workflow des branches
+- `master` : déployé une fois vérifié et testé
+- (bientôt) `develop` : branche de travail, mergée dans `master` quand sa qualité est suffisante - déploiement auto. sur [staging](https://staging.ladecadanse.ch/)
 
 ```mermaid
 %%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
@@ -41,15 +47,16 @@ gitGraph
 
 ### Versioning 
 - x.x.1 : fixes, nettoyage, petites améliorations, mises à jour...
-- x.1 : idem x.x.1 + refactorings & fonctionnalités
+- x.1 : idem x.x.1 + refactorings & fonctionnalités significatifs
 
 ### Gestion du code
 
 PHP
 - dépendances : avec [Composer](https://getcomposer.org/)
-- compatibilité avec nouvelles versions de PHP : [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility), [Rector](https://getrector.com/), manuelle
-- analyse (erreurs, qualité) : [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer), [PHPStan](https://phpstan.org/)
-- tests : [Codeception](https://codeception.com/)
+- analyse 
+	- adaptation aux nouvelles versions : [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility), [Rector](https://getrector.com/), manuelle
+	- qualité, erreurs : [PHPStan](https://phpstan.org/), [Psalm](https://psalm.dev/), [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer)
+- tests : E2E avec [Selenium IDE](https://www.selenium.dev/selenium-ide/), API avec [Codeception](https://codeception.com/)
 
 JavaScript
 - dépendances : manuelle
@@ -65,10 +72,14 @@ JavaScript
 .
 ├── admin --------- pages du backoffice (accès privé)
 ├── app  ---------- configuration et amorçage de l'application
-├── articles ------ pages simples
+├── articles ------ pages de contenu
 ├── docker
+├── event --------- module métier
 ├── librairies ---- moteur du site, classes utilitaires et un peu de métier (sécurité, formulaires, base de données, dates, texte...)
-├── resources 
+├── lieu ---------- module métier
+├── misc
+├── resources
+├── organisateur -- module métier
 ├── tests 
 ├── var 
 └── web ----------- annexe des pages
@@ -81,7 +92,8 @@ JavaScript
 
 Les répertoires `var/`, `docker/`, `resources/`, `tests/` contiennent les fichiers de "travail" (exploitation et développement).
 
-Les pages du site sont directement à la racine (avec une page = un script php) et regroupées en "modules" avec dans leur nom un préfixe commun comme `evenement-` (agenda), `user-` (autentification, comptes), etc. Les modules sont en cours de migration vers un répertoire pour chacun, ainsi `event/`, `lieu`, etc.
+Les pages du site (avec une page = un script php) sont regroupées en "modules" dans des répertoires : `admin`, `events`, etc. Celles qui n'y sont pas encore sont encore anciennes et doivent être nettoyées (les formulaires, les pages `user-`).
+
 Chacun de ces modules a en général quelques pages de consultation (publiques) et d'autres d'édition (front-office pour les membres). Quelques fichiers, débutant avec `_` sont des morceaux de page réutilisés dans plusieures pages (`_header.inc.php`, etc)
 
 ### Utilisation : construction d'une page
@@ -89,7 +101,7 @@ Une page standard débute avec `bootstrap.php` qui :
 - inclus les valeurs d'environnement `app/.env` : statut de l'app, clés d'accès aux services
 - appelle l'autoload
 - définit la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, pagination) et paramètres de l'infra (dates, stockage fichiers)
-- crée les objets services communs (session, logger, connexion DB, validateur...) qui sont largement utilisés.
+- crée les objets services communs (session, logger, connexions DB, templating...) qui sont largement utilisés
 	
 La plupart des pages, en HTML, inclueront en plus ces morceaux de page :
 - `_header.inc.php` : css, etc. Des balises du `<head>` peuvent être personnalisées pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
@@ -103,27 +115,26 @@ La décadanse est une application de forme assez classique, consistant en une ba
 
 ### Liste d'items 
 Liste avec filtre et tri prédéfini, avec ou sans navigation, comme dans : 
-- les pages home, agenda, lieux, organisateurs
+- les pages agenda, lieux, organisateurs, utilisateurs (admin)
 - l'API, les RSS
-- les menus lieux & organisateurs
 
-en tant que contenu principal de la page ou secondaire
+en tant que contenu principal de la page ou secondaire.
 
 L'utilisateur consulte des **items** : events, lieux, organisateurs, users; avec lesquelles il **navigue** en
   - filtrant : selon le jour/la semaine (events), des mots-clés (recherche), une région, une categorie, un offset (pagination)
   - triant : les derniers, par heure
-- et peut effecuter des **actions** sur celles-ci (dans l'admin, outil pour remplacer plusieurs events)
+- effectuant des **actions** sur celles-ci (dans l'admin, outil pour remplacer plusieurs events)
 
 ### Item (event, etc.)
-L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) dans laquelle il peut naviguer (préc/suiv. dans Événement), voir des sous items : salle, description, fichier (flyers, etc.) et éventuellement faire des actions sur cet item : 
-- supprimer
+L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) à partir de laquelle il peut naviguer (par ex. les préc/suiv. dans Événement), voir des sous items (salle, description, image...) et éventuellement faire des actions : 
 - formulaire
     - ajouter (nouvel event, lieu, etc., création compte)
     - modifier
     - copier (event)
     - meta-actions (event : envoyer, signaler erreur, etc.)
+- supprimer
 
-### 2 modes utilisateurs avec des niveaux de droits
+### Deux modes utilisateurs avec chacun des niveaux de droits
 - public : consultation
 - connecté avec plusieures possibilités (ci-dessus) selon son niveau (admin, acteur culturel) : édition
 
@@ -144,20 +155,19 @@ Estimation de la qualité du code :
 	- event 🟡
 		- actions 🟡
 		- copy 🔴
-		- edit 🔴 
-		- email 🟡
-		- report 🟡
+		- edit 🟠
+		- send 🟡
 		- ics 🟡 -> librairie
 - lieux
 	- liste 🟡
 	- lieu 🟡
-		- edit 🔴
-		- salle-edit 🔴
-		- text-edit 🔴
-- organisateurs b
-	- liste 🟠
+		- edit 🟠
+		- salle-edit 🟠
+		- text-edit 🟠
+- organisateurs
+	- liste 🟡 
 	- orga 🟡
-		- edit 🔴
+		- edit 🟠
 - users
 	- user 🔴
 		- edit 🔴
@@ -169,8 +179,8 @@ Estimation de la qualité du code :
 
 - home 🟡
 - api 🟡 -> API platform ?
-- rss 🟠
-- admin 🔴 -> librairie "admin panel" 
+- rss 🟡
+- admin 🟡 -> librairie "admin panel" ?
 
 ### Composants
 
@@ -184,25 +194,25 @@ Estimation de la qualité du code :
 
 #### Gateway
 - "routing" 🔴 -> Slim, etc.
-- forms 🔴 -> Symfony forms, etc
+- forms 🟠 -> Symfony forms, etc
 - validation (query params, forms...) 🟠 -> Symfony validation, etc.
 - navigation (menus, calendar, regions, tri, pagination) 🟠 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
 - "template system" : inclusions, pages meta, styles 🟠 -> Twig ou Blade
 - "i18n" 🟠 -> Symfony Translation
-- articles 🔴 -> a micro CMS
+- articles 🟡 -> a micro CMS
 - dev (whoops) 🟡
 
 #### Infra
 - mailing 🟡
-- dbconnector et repositories -> DBAL, etc.
+- dbconnector et repositories 🟠 -> Aura, DBAL, etc.
 - uploads process storage 🟠 -> recycle code from ladecadanse4, look for libraries
-- dates -> php, calendar lib...
-- session -> Symfony, etc.
-- external : maps, analytics, tinymce... 🟠 -> Openstretmap, Matomo, markdown editor...
-- logging 🟠 -> Monolog
+- dates 🟠 -> php, calendar lib...
+- session 🟠 -> Aura, Symfony, etc.
+- external : maps, stats, rich text editor... 🟡 -> Openstreetmap, markdown editor...
+- logging 🟡 -> Monolog
 
 #### View
- - document structure (html, json...) 🟡
+ - document structure (html, json...) 🔵
+ - styles (css & icons) 🟠 -> modernization, standards 
+ - scripts 🔵
  - accessibility 🟠
- - scripts 🟡
- - styles (css & icons) 🟠 -> UIKit, etc.
