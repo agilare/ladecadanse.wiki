@@ -1,3 +1,4 @@
+- 1.2 : janvier 2026
 - 1.1 : novembre 2025
 - 1.0 : avril 2025
 
@@ -9,7 +10,7 @@ Bientôt... en attendant je peux vous envoyer le guide administrateur, qui expli
 
 ## Organisation
 
-Depuis 2003 les fonctionnalités et la maintenance ont été principalement réalisées par le créateur de l'application, avec l'aide ponctuelle (et louable) de tiers. Ce travail est fait de manière épisodique, selon la disponibilité (et la motivation) de son principal contributeur.
+Depuis 2003 les fonctionnalités et la maintenance ont été principalement réalisées par le créateur de l'application, avec l'aide ponctuelle et louable de tiers (pull requests, discussions...) Ce travail est fait de manière épisodique, selon la disponibilité (et la motivation) de son principal contributeur.
 
 ![agilare's Commits](https://github.com/user-attachments/assets/7ab79b22-e03f-4f97-bd2c-8187668e7c98)
 
@@ -20,6 +21,8 @@ Quand une nouvelle release se profile :
 2. si les changements qui ont une qualité satisfaisante ils sont envoyés sur le dépôt princial en ligne (GithHub) dans la branche `master`, avec le `CHANGELOG.md` à jour
 3. après un certain délai, un moment opportun est trouvé pour déployer ce code sur l'instance actuelle [www.ladecadanse.ch](https://www.ladecadanse.ch), à l'aide de [Git-ftp](https://github.com/agilare/ladecadanse/tree/master?tab=readme-ov-file#avec-git-ftp)
 4. des hotfixes peuvent suivre peu après
+
+Il peut y avoir également des déploiements de commits avant que ces derniers soient officilement dans une version : bugfixes, tests...
 
 Ce travail étant actuellement accompli par pratiquement une seule personne, de l'[aide est bienvenue](https://github.com/agilare/ladecadanse/blob/master/CONTRIBUTING.md)
 
@@ -100,11 +103,11 @@ Chacun de ces modules a en général quelques pages de consultation (publiques) 
 Une page standard débute avec `bootstrap.php` qui : 
 - inclus les valeurs d'environnement `app/.env` : statut de l'app, clés d'accès aux services
 - appelle l'autoload
-- définit la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, pagination) et paramètres de l'infra (dates, stockage fichiers)
+- définit la configuration `app/config.php` : données utiles pour le métier (agenda, catégories, régions, status, navigation) et paramètres de l'infra (dates, stockage fichiers)
 - crée les objets services communs (session, logger, connexions DB, templating...) qui sont largement utilisés
 	
 La plupart des pages, en HTML, inclueront en plus ces morceaux de page :
-- `_header.inc.php` : css, etc. Des balises du `<head>` peuvent être personnalisées pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
+- `_header.inc.php` : css, etc. Des balises courantes du `<head>` peuvent être personnalisées pour chaque page en affectant les variables `$page_titre $page_description $extra_css`;
 - `_footer.inc.php` : charge et setup des services JS internes et externes
 
 Les classes de `librairies/` seront chargées et instanciées selon le type de page affichée (navigation, formulaire...) et le métier (événements, lieux, utilisateurs...).
@@ -115,10 +118,10 @@ La décadanse est une application de forme assez classique, consistant en une ba
 
 ### Liste d'items 
 Liste avec filtre et tri prédéfini, avec ou sans navigation, comme dans : 
-- les pages agenda, lieux, organisateurs, utilisateurs (admin)
+- les pages agenda, lieux, organisateurs; et dans l'admin : événements, utilisateurs 
 - l'API, les RSS
 
-en tant que contenu principal de la page ou secondaire.
+en tant que contenu principal ou secondaire de la page.
 
 L'utilisateur consulte des **items** : events, lieux, organisateurs, users; avec lesquelles il **navigue** en
   - filtrant : selon le jour/la semaine (events), des mots-clés (recherche), une région, une categorie, un offset (pagination)
@@ -126,13 +129,13 @@ L'utilisateur consulte des **items** : events, lieux, organisateurs, users; avec
 - effectuant des **actions** sur celles-ci (dans l'admin, outil pour remplacer plusieurs events)
 
 ### Item (event, etc.)
-L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) à partir de laquelle il peut naviguer (par ex. les préc/suiv. dans Événement), voir des sous items (salle, description, image...) et éventuellement faire des actions : 
+L'utilisateur focus sur un item dans une page dédiée (ou au sein d'une liste) depuis laquelle il peut naviguer (par ex. les préc/suiv. dans Événement), voir des sous items (salle, description, image...) et éventuellement faire des actions : 
 - formulaire
     - ajouter (nouvel event, lieu, etc., création compte)
     - modifier
     - copier (event)
     - meta-actions (event : envoyer, signaler erreur, etc.)
-- supprimer
+- boutons dépublier, supprimer
 
 ### Deux modes utilisateurs avec chacun des niveaux de droits
 - public : consultation
@@ -146,6 +149,8 @@ Estimation de la qualité du code :
 - 🟡 : potable
 - 🟠 : médiocre
 - 🔴 : mauvaise
+
+Priorité : 1 à 3
 
 ### Pages & actions
 
@@ -162,7 +167,7 @@ Estimation de la qualité du code :
 	- liste 🟡
 	- lieu 🟡
 		- edit 🟠
-		- salle-edit 🟠
+		- salle-edit 🔵
 		- text-edit 🟠
 - organisateurs
 	- liste 🟡 
@@ -187,32 +192,34 @@ Estimation de la qualité du code :
 "" = pas implémenté en tant que tel, concept à implanter
 
 #### Core 
-- security (authentification, authorizations) 🟠 -> Symfony Security ou autre
-- "models" 🔴
+- security (authentification, authorizations) 🟠 (2) -> Symfony Security ou autre
+- "models" 🔴 (1)
 - "DTOs" 🔴
 - configurations 🟠 -> a config library
 
 #### Gateway
+- repositories 🟠 (1)
 - "routing" 🔴 -> Slim, etc.
-- forms 🟠 -> Symfony forms, etc
-- validation (query params, forms...) 🟠 -> Symfony validation, etc.
-- navigation (menus, calendar, regions, tri, pagination) 🟠 -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
-- "template system" : inclusions, pages meta, styles 🟠 -> Twig ou Blade
+- forms 🟠 (2) -> Symfony forms, etc 
+- validation (query params, forms...) 🟠 (1) -> Symfony validation, etc.
+- navigation (menus, calendar, regions, tri, pagination) 🟠 (1) -> APIplatform, Pagerfanta, Fullcalendar, Carbon, etc.
+- "template system" : inclusions, pages meta, styles 🟠 (2) -> Twig ou Blade
 - "i18n" 🟠 -> Symfony Translation
 - articles 🟡 -> a micro CMS
-- dev (whoops) 🟡
+- dev (Whoops) 🟡 -> Clockwork, Browsersync, Glitchtip...
 
 #### Infra
 - mailing 🟡
-- dbconnector et repositories 🟠 -> Aura, DBAL, etc.
-- uploads process storage 🟠 -> recycle code from ladecadanse4, look for libraries
-- dates 🟠 -> php, calendar lib...
-- session 🟠 -> Aura, Symfony, etc.
-- external : maps, stats, rich text editor... 🟡 -> Openstreetmap, markdown editor...
+- dbconnector 🟠 (1) -> Aura, DBAL, etc.
+- uploads process storage 🟠 (1) -> recycle code from ladecadanse4, look for libraries
+- dates 🟠 (1) -> php, calendar lib...
+- session 🟠 (1) -> Aura, Symfony, etc.
+- external : maps, stats, rich text editor... 🟡 -> markdown editor...
 - logging 🟡 -> Monolog
 
 #### View
  - document structure (html, json...) 🔵
- - styles (css & icons) 🟠 -> modernization, standards 
- - scripts 🔵
+ - scripts 🔵 -> modules, builder, manager
+ - styles (css & icons) 🟠 (2) -> modernization, standards 
  - accessibility 🟠
+ - meta : Opengraph, Schema.org, microformats
