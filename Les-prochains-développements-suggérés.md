@@ -33,7 +33,6 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 - [Replace removed ReCaptcha](https://github.com/agilare/ladecadanse/issues/91) - intéressant, utile  
 
 ## 🧹 Maintenance diverse - confidentialité, cohérence  
-- [Replace Google Maps by Leaflet](https://github.com/agilare/ladecadanse/issues/95) - simple, éthique, intéressant  
 - nettoyer les comptes users et données personnelles (en vue NLPD) - nécessaire, fastidieux
 
 ## ♻️ Refactoring - modernisation, qualité, efficacité
