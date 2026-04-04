@@ -19,8 +19,6 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 ## 🩹 Corriger des défauts - UX 
 - [In homepage, for small screens, add 2 tabs : events of today, latest events added](https://github.com/agilare/ladecadanse/issues/106) - simple
 - ["Proposer un événement" form : prevent a not connected member from submitting their event, and encourage them to log in](https://github.com/agilare/ladecadanse/issues/47) - utile (défaut agaçant), fastidieux
-- [Users : allow to login also with email](https://github.com/agilare/ladecadanse/issues/103) - très utile (résoudrait un problème récurrent)
-- [When submit of a form is refused, preserve the files selected by user](https://github.com/agilare/ladecadanse/issues/78) - utile (résoudrait un problème récurrent), intéressant, complexe (?) 
 - [Event copy form : prevent creating duplicate events](https://github.com/agilare/ladecadanse/issues/48) - utile pour certains utilisateurs, fastidieux  
 
 ## 🛡️ Renforcer la sécurité 
