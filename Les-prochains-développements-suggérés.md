@@ -25,14 +25,13 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 - [Add a system checking that URL added in contents are safe](https://github.com/agilare/ladecadanse/issues/87) - utile, complexe (?), intéressant  
 - [Replace removed ReCaptcha](https://github.com/agilare/ladecadanse/issues/91) - intéressant, utile  
 
-## 🧹 Maintenance diverse - confidentialité, cohérence  
-- nettoyer les comptes users et données personnelles (en vue NLPD) - nécessaire, fastidieux
-
 ## ♻️ Refactoring - modernisation, qualité, efficacité
+- [Modernization 1](https://github.com/users/agilare/projects/4) : nettoyer les classes et les fonctions, module utilisateurs, formulaires, CSS, sessions...
+- [Modernization 2](https://github.com/users/agilare/projects/2) : POO, architecture, patterns
 
-Travail important et de longue haleine, afin de quitter les années 2000, effectuer un refactoring progressif en suivant les projets :
-1. [Modernization 1](https://github.com/users/agilare/projects/4) : nettoyer les classes et les fonctions, module utilisateurs, formulaires, CSS, sessions...
-1. [Modernization 2](https://github.com/users/agilare/projects/2) : POO, architecture, patterns
-
+Travail important et de longue haleine, afin de quitter les années 2000, effectuer un refactoring progressif en suivant les projets ci-dessus.
 Pour les parties qu'il vaut mieux refaire depuis zéro, on peut introduire leur nouvelle version en utilisant le *strangler pattern*  
 Ce travail permettra de relancer ensuite les améliorations et les nouvelles fonctionnalités qui sont au ralenti depuis une dizaine d'années.
+
+## 🧹 Maintenance diverse - confidentialité, cohérence  
+- nettoyer les comptes users et données personnelles (en vue NLPD) - nécessaire, fastidieux
