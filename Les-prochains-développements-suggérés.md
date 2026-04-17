@@ -7,18 +7,17 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 ### Agenda
 - ["Mes événements"](https://github.com/agilare/ladecadanse/issues/98) - très utile, peut être une feature clé, fastidieux  
 - [Agenda : instead of listing categories one after another, store it in tabs ?](https://github.com/agilare/ladecadanse/issues/107) - à valider mais pourrait grandement améliorer la navigation, simple
+- [Event edit form : allow admin to send a message to the author about the changes done](https://github.com/agilare/ladecadanse/issues/149) - très utile (gain de temps, améliore la qualité de l'info), assez simple
+
 - [Agenda : display status of event (past, running, coming) compared of page loading time](https://github.com/agilare/ladecadanse/issues/51) - très utile, pas mal demandé, peut-être fastidieux
 - [Event, lieu, organisateur forms : add flyer, photo, logo from URL](https://github.com/agilare/ladecadanse/issues/26) - utile (gain de temps), simple
 - [Admin : send iCalendar files and allow to select their VEVENT components to import in evenement table](https://github.com/agilare/ladecadanse/issues/44) - très utile (gain de temps, davantage de fiabilité), complexe  
 - [Use OpenAgenda API to get events of local agendas](https://github.com/agilare/ladecadanse/issues/128) - très utile, intéressant, complexe
 
 ### Images
-- [Allow browser to cache images of events, lieux, organisateurs](https://github.com/agilare/ladecadanse/issues/109) - intéressant, simple
 - [Consider increasing size of content images](https://github.com/agilare/ladecadanse/issues/84) - utile, délicat 
 
 ## 🩹 Corriger des défauts - UX 
-- [In homepage, for small screens, add 2 tabs : events of today, latest events added](https://github.com/agilare/ladecadanse/issues/106) - simple
-- ["Proposer un événement" form : prevent a not connected member from submitting their event, and encourage them to log in](https://github.com/agilare/ladecadanse/issues/47) - utile (défaut agaçant), fastidieux
 - [Event copy form : prevent creating duplicate events](https://github.com/agilare/ladecadanse/issues/48) - utile pour certains utilisateurs, fastidieux  
 
 ## 🛡️ Renforcer la sécurité 
