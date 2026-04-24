@@ -13,6 +13,7 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 - [Event, lieu, organisateur forms : add flyer, photo, logo from URL](https://github.com/agilare/ladecadanse/issues/26) - utile (gain de temps), simple
 - [Admin : send iCalendar files and allow to select their VEVENT components to import in evenement table](https://github.com/agilare/ladecadanse/issues/44) - très utile (gain de temps, davantage de fiabilité), complexe  
 - [Use OpenAgenda API to get events of local agendas](https://github.com/agilare/ladecadanse/issues/128) - très utile, intéressant, complexe
+- [Add keyboard shortcuts for most common actions](https://github.com/agilare/ladecadanse/issues/112) - utile (gain de temps), plutôt simple
 
 ### Images
 - [Consider increasing size of content images](https://github.com/agilare/ladecadanse/issues/84) - utile, délicat 
@@ -34,3 +35,4 @@ Ce travail permettra de relancer ensuite les améliorations et les nouvelles fon
 
 ## 🧹 Maintenance diverse - confidentialité, cohérence  
 - nettoyer les comptes users et données personnelles (en vue NLPD) - nécessaire, fastidieux
+- [Compliance with NLPD and RGPD](https://github.com/agilare/ladecadanse/issues/93) - nécessaire, fastidieux
