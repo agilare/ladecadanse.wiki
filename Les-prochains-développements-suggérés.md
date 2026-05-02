@@ -2,6 +2,8 @@ Avril 2026
 
 Voici une sélection de développements les plus utiles actuellement pour La décadanse.
 
+Les améliorations et corrections ci-dessous sont regroupées dans ce [projet](https://github.com/users/agilare/projects/6)
+
 ## ✨ Ajouter des fonctionnalités - UX, événements plus nombreux, gain de temps
 
 ### Agenda
@@ -26,8 +28,8 @@ Voici une sélection de développements les plus utiles actuellement pour La dé
 - [Replace removed ReCaptcha](https://github.com/agilare/ladecadanse/issues/91) - intéressant, utile  
 
 ## ♻️ Refactoring - modernisation, qualité, efficacité
-- [Modernization 1](https://github.com/users/agilare/projects/4) : nettoyer les classes et les fonctions, module utilisateurs, formulaires, CSS, sessions...
-- [Modernization 2](https://github.com/users/agilare/projects/2) : POO, architecture, patterns
+- projet [Modernization 1](https://github.com/users/agilare/projects/4) : nettoyer les classes et les fonctions, module utilisateurs, formulaires, CSS, sessions...
+- projet [Modernization 2](https://github.com/users/agilare/projects/2) : POO, architecture, patterns
 
 Travail important et de longue haleine, afin de quitter les années 2000, effectuer un refactoring progressif en suivant les projets ci-dessus.
 Pour les parties qu'il vaut mieux refaire depuis zéro, on peut introduire leur nouvelle version en utilisant le *strangler pattern*  
