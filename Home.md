@@ -1,3 +1,4 @@
+- 1.3 : mai 2026
 - 1.2 : janvier 2026
 - 1.1 : novembre 2025
 - 1.0 : avril 2025
@@ -162,7 +163,7 @@ Priorité : 1 à 3
 		- copy 🔴
 		- edit 🟠
 		- send 🟡
-		- ics 🟡 -> librairie
+		- export 🔵
 - lieux
 	- liste 🟡
 	- lieu 🟡
@@ -212,14 +213,14 @@ Priorité : 1 à 3
 - mailing 🟡
 - dbconnector 🟠 (1) -> Aura, DBAL, etc.
 - uploads process storage 🟠 (1) -> recycle code from ladecadanse4, look for libraries
-- dates 🟠 (1) -> php, calendar lib...
+- dates 🟡 (1) -> php, calendar lib...
 - session 🟠 (1) -> Aura, Symfony, etc.
 - external : maps, stats, rich text editor... 🟡 -> markdown editor...
-- logging 🟡 -> Monolog
+- logging 🟢
 
 #### View
  - document structure (html, json...) 🔵
  - scripts 🔵 -> modules, builder, manager
  - styles (css & icons) 🟠 (2) -> modernization, standards 
  - accessibility 🟠
- - meta : Opengraph, Schema.org, microformats
+ - meta : Opengraph, Schema.org, microformats 🔵
